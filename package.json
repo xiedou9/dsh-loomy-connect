@@ -1,7 +1,7 @@
 {
 	"name": "dsh-loomy-connect",
 	"displayName": "DSH Loomy Connect",
-	"version": "0.4.16",
+	"version": "0.4.17",
 	"description": "Unofficial community continuation of DSH Loomy Connect: Loomy 2.x models in DeepSeek Harness, with official 2.0 credentials, device-evidence, model multipliers, account pool and credits.",
 	"type": "module",
 	"main": "lib/index.js",
