@@ -2,14 +2,14 @@
 
 把 Loomy（讯飞办公助手）已登录账号的模型接入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的非官方插件。
 
-> 当前版本 **0.4.17**（2026-12-19），本机在 DSH 0.3.0-rc.4 + Loomy 桌面端 2.0.2 实测。
+> 当前版本 **0.4.18**（2026-12-19），本机在 DSH 0.3.0-rc.4 + Loomy 桌面端 2.0.2 实测。
 > 本项目是社区维护的续版，**不是**讯飞 / Loomy / DeepSeek 官方产品，与它们没有隶属或背书关系。
 
 ## 来源与致谢
 
 - 原始上游：[gdrpzym/dsh-loomy-connect](https://github.com/gdrpzym/dsh-loomy-connect)（0.2.0，MIT，Copyright (c) 2026 gdrpzym）。
 - 2026-11 的社区修改版：[2239058652/dsh-loomy-connect](https://github.com/2239058652/dsh-loomy-connect)（0.4.x；原仓库现已不可用）。本仓库从留存的 0.4.1 本地版本继续维护。
-- 本仓库后续改动（0.4.2 → 0.4.17）主要来自 xiedou9 的本地维护记录；详见 [CHANGELOG.md](CHANGELOG.md) 与 [ATTRIBUTION.md](ATTRIBUTION.md)。
+- 本仓库后续改动（0.4.2 → 0.4.18）主要来自 xiedou9 的本地维护记录；详见 [CHANGELOG.md](CHANGELOG.md) 与 [ATTRIBUTION.md](ATTRIBUTION.md)。
 
 ## 功能
 
@@ -19,7 +19,7 @@
 - **官方富模型目录**：`GET /api/v1/desktop/models`（失败回退 `/models`），读 `display_multiplier`、`tags`、`token_pricing`。模型选择器显示 **名称 · xN.NN**（例如 `DeepSeek V4.1 Flash 1214 · x2.00`）与官方标签 badge（如「推荐模型」），不是本地估价。
 - **账号池**：在插件详情页可短信登录添加多个 Loomy 账号、切换／移除；每账号显示积分（含 composer 的积分抽屉）。池文件 `~/.dsh/loomy-accounts.json` 权限尽量设 0600，首次使用会从旧单账号文件自动迁移。workspace 模型会话只用于它所属的 userId；切到别的池账号会用该账号自己的会话。
 - **每账号并发默认 2**：FIFO 闸门按账号独立计；同一账号第 3 个请求排队。可用环境变量调整（见下）。
-- **429 冷却（0.4.17 重写）**：按「账号＋模型」独立冷却（15s × 2^n，封顶 300s，尊重 Retry-After）；命中 429 或 HTTP 200 的限流 envelope 后**不再自动重试**，冷却期间的下一次请求在本地立即失败且不取并发槽、不发上游；只有真实 SSE 成功后才清零退避。手动换账号或换模型不受旧键的冷却影响。
+- **429 冷却与池内自动接替（0.4.18）**：按「账号＋模型」独立冷却（15s × 2^n，封顶 300s，尊重 Retry-After）；命中 429 或 HTTP 200 限流 envelope 后不再对同一账号自动重试。若账号池里还有另一个未冷却、未积分停用的账号，就释放原账号的槽，用备用账号自己的并发桶试**一次**；备用返回正常 SSE 后把 activeId 持久切到它，下轮直接沿用。两个账号都 429 就停止，不弹回、不轮询；失败文案带「约 N 秒后」及「已自动尝试另一个账号池账号」。主账号已在冷却时也可直接用合格备用。设 `LOOMY_AUTO_FAILOVER=0` 可关闭。只有真实 SSE 成功才清对应账号的退避。
 - **积分不足自动停用**：读到余额 ≤ 0（或自定义阈值）后 30 分钟内直接在本地快速失败、不发上游请求；读到正余额立即解除。读不到余额或 401 不会被当成 0。HTTP 402 也按积分不足停用 30 分钟，不自动重试。
 - **积分显示**：composer 抽屉的账号合计行与顶部明细使用同一份可用积分；当前账号行取最新主读数（可用合计优先用 `available`），不再误用其它账号或旧缓存。
 - **图片输入**：给 PiAiAdapter 的便携 profile 补齐了 DSH 0.3.0-rc.4 需要的归一化图片预算字段（可发图；模型目录的 input_modalities 决定哪些模型支持）。
@@ -49,7 +49,7 @@ dsh plugin --profile web add "C:\path\to\dsh-loomy-connect"
 安装后在 DSH 插件页启用并按提示重载/重启 DSH。安装包（`.tgz`）也会随 GitHub Release 提供：
 
 ```powershell
-dsh plugin --profile web add "file:<绝对路径>\dsh-loomy-connect-0.4.17.tgz"
+dsh plugin --profile web add "file:<绝对路径>\dsh-loomy-connect-0.4.18.tgz"
 ```
 
 不要为了这个插件重装 DSH。
