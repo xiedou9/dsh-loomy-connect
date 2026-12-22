@@ -2,7 +2,7 @@
 
 把 Loomy（讯飞办公助手）已登录账号的模型接入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的非官方插件。
 
-> 当前版本 **0.4.18**（2026-12-19），本机在 DSH 0.3.0-rc.4 + Loomy 桌面端 2.0.2 实测。
+> 当前版本 **0.4.18**（2026-12-22），本机在 DSH 0.3.0-rc.4 + Loomy 桌面端 2.0.2 实测。
 > 本项目是社区维护的续版，**不是**讯飞 / Loomy / DeepSeek 官方产品，与它们没有隶属或背书关系。
 
 ## 来源与致谢
