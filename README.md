@@ -2,7 +2,7 @@
 
 把 Loomy（讯飞办公助手）已登录账号的模型接入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的非官方插件。
 
-> 当前版本 **0.4.18**（2026-12-22），本机在 DSH 0.3.0-rc.4 + Loomy 桌面端 2.0.2 实测。
+> 当前版本 **0.4.19**（2026-12-27），本机在 DSH 0.4.0-rc.1 + Loomy 桌面端 2.0.2 实测（0.4.19 为兼容声明更新，无运行时代码改动）。
 > 本项目是社区维护的续版，**不是**讯飞 / Loomy / DeepSeek 官方产品，与它们没有隶属或背书关系。
 
 ## 来源与致谢
@@ -30,7 +30,7 @@
 
 | 项 | 要求 |
 |---|---|
-| DSH | `engines.dsh: >=0.2.2-rc.1 <0.4.0`；主要在 **0.3.0-rc.4** 测试 |
+| DSH | `engines.dsh: >=0.4.0-rc.1 <0.5.0`；主要在 **0.4.0-rc.1** 测试 |
 | Node | `>=22.19` |
 | Loomy 桌面端 | **推荐 2.0.2 并已登录**。device-evidence、workspace 模型凭证、模型倍率、原生 mark 都依赖本机 desktop 的登录态/文件 |
 | 其它 Loomy 插件 | 不要与别的注册 `loomy` provider 的插件同时装（包括上面列的原作者/其它 fork） |
@@ -49,7 +49,7 @@ dsh plugin --profile web add "C:\path\to\dsh-loomy-connect"
 安装后在 DSH 插件页启用并按提示重载/重启 DSH。安装包（`.tgz`）也会随 GitHub Release 提供：
 
 ```powershell
-dsh plugin --profile web add "file:<绝对路径>\dsh-loomy-connect-0.4.18.tgz"
+dsh plugin --profile web add "file:<绝对路径>\dsh-loomy-connect-0.4.19.tgz"
 ```
 
 不要为了这个插件重装 DSH。
