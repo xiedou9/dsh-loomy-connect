@@ -1,8 +1,8 @@
 {
 	"name": "dsh-loomy-connect",
 	"displayName": "DSH Loomy Connect",
-	"version": "0.4.19",
-	"description": "Unofficial community continuation of DSH Loomy Connect: Loomy 2.x models in DeepSeek Harness, with official 2.0 credentials, device-evidence, model multipliers, account pool and credits.",
+	"version": "0.4.20",
+	"description": "Use Loomy's models in DeepSeek Harness with a phone-number sign-in: no desktop app, no API key.",
 	"type": "module",
 	"main": "lib/index.js",
 	"types": "lib/index.d.ts",
@@ -23,18 +23,19 @@
 		"locale",
 		"icon.svg",
 		"README.md",
-		"CHANGELOG.md",
-		"ATTRIBUTION.md",
-		"LICENSE"
+		"README.en.md",
+		"FORK.md",
+		"LICENSE",
+		"README.local.md"
 	],
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/xiedou9/dsh-loomy-connect.git"
+		"url": "git+https://github.com/2239058652/dsh-loomy-connect.git"
 	},
-	"homepage": "https://github.com/xiedou9/dsh-loomy-connect#readme",
+	"homepage": "https://github.com/2239058652/dsh-loomy-connect#readme",
 	"bugs": {
-		"url": "https://github.com/xiedou9/dsh-loomy-connect/issues"
+		"url": "https://github.com/2239058652/dsh-loomy-connect/issues"
 	},
 	"keywords": [
 		"dsh-plugin",
@@ -106,5 +107,8 @@
 		"tsdown": "0.22.2",
 		"typescript": "^5.9.3",
 		"unrun": "^0.3.1"
+	},
+	"bin": {
+		"dsh-loomy-cli": "./lib/cli.js"
 	}
 }

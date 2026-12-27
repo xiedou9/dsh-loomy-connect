@@ -2,7 +2,7 @@
 
 把 Loomy（讯飞办公助手）已登录账号的模型接入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的非官方插件。
 
-> 当前版本 **0.4.19**（2026-12-27），本机在 DSH 0.4.0-rc.1 + Loomy 桌面端 2.0.2 实测（0.4.19 为兼容声明更新，无运行时代码改动）。
+> 当前版本 **0.4.20**（2026-12-27），本机在 DSH 0.4.0-rc.1 + Loomy 桌面端 2.0.2 实测。
 > 本项目是社区维护的续版，**不是**讯飞 / Loomy / DeepSeek 官方产品，与它们没有隶属或背书关系。
 
 ## 来源与致谢
@@ -20,6 +20,8 @@
 - **账号池**：在插件详情页可短信登录添加多个 Loomy 账号、切换／移除；每账号显示积分（含 composer 的积分抽屉）。池文件 `~/.dsh/loomy-accounts.json` 权限尽量设 0600，首次使用会从旧单账号文件自动迁移。workspace 模型会话只用于它所属的 userId；切到别的池账号会用该账号自己的会话。
 - **每账号并发默认 2**：FIFO 闸门按账号独立计；同一账号第 3 个请求排队。可用环境变量调整（见下）。
 - **429 冷却与池内自动接替（0.4.18）**：按「账号＋模型」独立冷却（15s × 2^n，封顶 300s，尊重 Retry-After）；命中 429 或 HTTP 200 限流 envelope 后不再对同一账号自动重试。若账号池里还有另一个未冷却、未积分停用的账号，就释放原账号的槽，用备用账号自己的并发桶试**一次**；备用返回正常 SSE 后把 activeId 持久切到它，下轮直接沿用。两个账号都 429 就停止，不弹回、不轮询；失败文案带「约 N 秒后」及「已自动尝试另一个账号池账号」。主账号已在冷却时也可直接用合格备用。设 `LOOMY_AUTO_FAILOVER=0` 可关闭。只有真实 SSE 成功才清对应账号的退避。
+- **0.4.20 扩大故障接替与安全加固**：同一账号的 workspace→account→desktop 凭证链耗尽后，**401/403 鉴权失败、402 积分不足、明确的模型/能力暂不可用或瞬时503** 也可用池内另一个合格账号试一次；402 在切换前先把失败的池账号记入 30 分钟停用，另一个也失败才合并报错，仍不轮询、不无限重试、不随机换号。三个 HTTP 路由显式声明 `auth: "required"`，接入 DSH 0.4 路由准入。
+- **脱敏诊断 CLI**：`node lib/cli.js doctor [--offline] [--json]` 只读检查本地凭据/模型目录/积分（不打印 token、cookie、userId 或消息）；`probe [--model <id> --yes]` 默认只挑 x0 免费模型，无免费模型则拒绝；不带 `--yes` 永远只 dry-run。
 - **积分不足自动停用**：读到余额 ≤ 0（或自定义阈值）后 30 分钟内直接在本地快速失败、不发上游请求；读到正余额立即解除。读不到余额或 401 不会被当成 0。HTTP 402 也按积分不足停用 30 分钟，不自动重试。
 - **积分显示**：composer 抽屉的账号合计行与顶部明细使用同一份可用积分；当前账号行取最新主读数（可用合计优先用 `available`），不再误用其它账号或旧缓存。
 - **图片输入**：给 PiAiAdapter 的便携 profile 补齐了 DSH 0.3.0-rc.4 需要的归一化图片预算字段（可发图；模型目录的 input_modalities 决定哪些模型支持）。
@@ -49,7 +51,7 @@ dsh plugin --profile web add "C:\path\to\dsh-loomy-connect"
 安装后在 DSH 插件页启用并按提示重载/重启 DSH。安装包（`.tgz`）也会随 GitHub Release 提供：
 
 ```powershell
-dsh plugin --profile web add "file:<绝对路径>\dsh-loomy-connect-0.4.19.tgz"
+dsh plugin --profile web add "file:<绝对路径>\dsh-loomy-connect-0.4.20.tgz"
 ```
 
 不要为了这个插件重装 DSH。

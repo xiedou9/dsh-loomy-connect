@@ -22,6 +22,7 @@
 | 0.4.17 | 修 429 重试风暴：按账号+模型冷却、冷却期间本地快速失败不发上游；本地 busy/402 转非重试 UNKNOWN，从 retryableCodes 移除 RATE_LIMIT；402 自动停用 30 分钟；修积分抽屉当前账号行用错 points 的显示 bug。 |
 | 0.4.18 | 429 文案带约 N 秒；池内自动接替一次（仅限该账号+模型已 429/冷却且另有健康账号；成功后持久切 active，双429停止）；明确 `LOOMY_AUTO_FAILOVER=0` 可关闭。 |
 | 0.4.19 | 兼容 DSH 0.4.0-rc.1：`engines.dsh >=0.4.0-rc.1 <0.5.0`，`@deepseek-ai/dsh-*` peers 同步放宽；Cordis/Schemastery peers 对齐运行时 4.3.0/3.21.0。仅 manifest/文档，无运行时逻辑变化。 |
+| 0.4.20 | 三个 HTTP 路由显式 `auth: required`；一次性池内接替扩展到 401/403、402（先停用失败账号）及明确模型不可用/503，未分类400不换号；新增脱敏只读 doctor 与默认免费模型的 opt-in probe CLI。 |
 
 ## 已知限制（不是 bug 列表的免责声明）
 
