@@ -1,7 +1,7 @@
 {
 	"name": "dsh-loomy-connect",
 	"displayName": "DSH Loomy Connect",
-	"version": "0.4.20",
+	"version": "0.4.21",
 	"description": "Use Loomy's models in DeepSeek Harness with a phone-number sign-in: no desktop app, no API key.",
 	"type": "module",
 	"main": "lib/index.js",
